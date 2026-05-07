@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ModernNextArt — Pinterest Pin Library</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #FBF8EF; color: #2A2620;
+    margin: 0; padding: 40px;
+  }
+  h1 { font-size: 32px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .lede { color: #5C5448; margin-bottom: 40px; }
+  .product { margin-bottom: 48px; }
+  .product h2 { font-size: 18px; margin: 0 0 16px; color: #2A2620; }
+  .product .accent { display:inline-block; width:14px; height:14px; border-radius:50%; vertical-align:middle; margin-right:8px;}
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .pin { background:#fff; border:1px solid #E5E0D4; border-radius:6px; overflow:hidden; }
+  .pin img { width:100%; display:block; }
+  .pin .label { padding: 8px 12px; font-size: 12px; color: #5C5448; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<h1>ModernNextArt — Pinterest Pin Library</h1>
+<p class="lede">135 pins across 27 products · 1000×1500 · Pinterest-ready</p>
+<div id="library"></div>
+<script>
+const products = [
+  {slug:"zero-based",name:"Zero-Based Budget Spreadsheet",accent:"#5C6E52"},
+  {slug:"503020",name:"50/30/20 Budget Spreadsheet",accent:"#5C6E52"},
+  {slug:"family",name:"Family Budget Planner",accent:"#D97857"},
+  {slug:"couple",name:"Couple Budget Spreadsheet",accent:"#C9747A"},
+  {slug:"debt-snowball",name:"Debt Snowball Tracker",accent:"#3E7F84"},
+  {slug:"debt-payoff",name:"Debt Payoff Planner (Avalanche)",accent:"#C98E3E"},
+  {slug:"saving-tracker",name:"Savings Goal Tracker",accent:"#7A9B7E"},
+  {slug:"sinking-funds",name:"Sinking Funds Tracker",accent:"#7A9B7E"},
+  {slug:"monthly",name:"Monthly Budget Spreadsheet",accent:"#5C6E52"},
+  {slug:"weekly",name:"Weekly Budget Tracker",accent:"#5C6E52"},
+  {slug:"daily",name:"Daily Budget Tracker",accent:"#5C6E52"},
+  {slug:"simple",name:"Simple Budget Spreadsheet",accent:"#5C6E52"},
+  {slug:"paycheck",name:"Paycheck Budget Planner",accent:"#5A7A9B"},
+  {slug:"subscription",name:"Subscription Tracker",accent:"#5A7A9B"},
+  {slug:"bill-payment",name:"Bill Payment Tracker",accent:"#5A7A9B"},
+  {slug:"adhd",name:"ADHD Budget Planner",accent:"#8B7AA3"},
+  {slug:"habit-tracker",name:"Budget Habit Tracker",accent:"#8B7AA3"},
+  {slug:"annual-finance",name:"Annual Finance Planner",accent:"#B89968"},
+  {slug:"beginner",name:"Beginner Budget Planner",accent:"#7E8C5A"},
+  {slug:"budget-goal",name:"Budget Goal Planner",accent:"#7A9B7E"},
+  {slug:"meal-planner",name:"Budget Meal Planner",accent:"#7E8C5A"},
+  {slug:"budget-bundle",name:"Budget Spreadsheet Bundle",accent:"#5C6E52"},
+  {slug:"boho-floral-terracotta",name:"Boho Floral Graduation Invitation",accent:"#B5644E"},
+  {slug:"black-gold-glam",name:"Black & Gold Graduation Invitation",accent:"#C9A24A"},
+  {slug:"classic-gold-navy",name:"Classic Gold & Navy Graduation",accent:"#1F3A5F"},
+  {slug:"modern-minimalist-sage",name:"Modern Minimalist Sage Graduation",accent:"#7A9B7E"},
+  {slug:"photo-centric-blush",name:"Photo-Centric Blush Graduation",accent:"#D9A6A6"}
+];
+const tpls = ['hero','promise','list','ba','tip'];
+const lib = document.getElementById('library');
+products.forEach(p => {
+  const block = document.createElement('div');
+  block.className = 'product';
+  block.innerHTML = `<h2><span class="accent" style="background:${p.accent}"></span>${p.name}</h2>
+    <div class="grid">${tpls.map(t => `
+      <div class="pin">
+        <a href="pins/${p.slug}-${t}.png" target="_blank">
+          <img src="pins/${p.slug}-${t}.png" alt="${p.slug} ${t}" loading="lazy">
+        </a>
+        <div class="label">${t}</div>
+      </div>`).join('')}</div>`;
+  lib.appendChild(block);
+});
+</script>
+</body>
+</html>
